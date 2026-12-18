@@ -1,0 +1,16 @@
+# Copy to wrangler.toml, fill database_id, then: npx wrangler deploy
+name = "mail-to-server"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mail-inbox"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Sending (optional, enable only after Email Sending is active on the
+# account; arbitrary-recipient sending may require Workers Paid).
+# Uncomment to enable the Compose/Reply send path:
+# [[send_email]]
+# name = "SEND_EMAIL"

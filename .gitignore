@@ -1,0 +1,21 @@
+# Secrets / local deploy files — never commit
+*.deploy.js
+wrangler.toml
+.env
+.env.*
+!.env.example
+.ui-password
+.ai-token
+*token*
+*secret*
+*credentials*
+*.conf
+!*.conf.example
+.tmp-*
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+Maildir/
+*.eml
+.DS_Store

@@ -1,0 +1,8 @@
+[Unit]
+Description=Pull queued mail from Cloudflare Worker into local mailbox
+After=network-online.target postfix.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/mailpoller/mailpoller.py

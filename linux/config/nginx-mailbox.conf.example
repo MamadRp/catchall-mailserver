@@ -1,0 +1,30 @@
+# Roundcube webmail on port 8080. In the reference setup this is only
+# reachable from the host machine itself (SSH/VMPal tunnel to 127.0.0.1:8080),
+# never from the internet. Keep it that way, or put real TLS + auth in front.
+server {
+    listen 8080;
+    listen [::]:8080;
+    server_name _;
+    root /var/lib/roundcube/public_html;
+    index index.php;
+    client_max_body_size 25m;
+
+    access_log /var/log/nginx/mailbox.access.log;
+    error_log /var/log/nginx/mailbox.error.log;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+    location ~ ^/(installer|config|SQL|temp|logs|bin)/ {
+        deny all;
+        return 404;
+    }
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}

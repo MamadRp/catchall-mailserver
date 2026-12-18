@@ -1,0 +1,10 @@
+# Copy to wrangler.toml, fill database_id (same D1 as mailbox), then: npx wrangler deploy
+name = "code-finder"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mail-inbox"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

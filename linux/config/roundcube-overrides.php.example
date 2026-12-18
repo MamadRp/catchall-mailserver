@@ -1,0 +1,23 @@
+<?php
+// Append to /etc/roundcube/config.inc.php (adapt domain/language/timezone).
+// Roundcube with a local SQLite DB, talking to Dovecot/Postfix on localhost.
+$config['db_dsnw'] = 'sqlite:////var/lib/roundcube/db/roundcube.db?mode=0640';
+$config['imap_host'] = '127.0.0.1:143';
+$config['imap_auth_type'] = 'LOGIN';
+$config['smtp_host'] = '127.0.0.1:25';
+$config['smtp_user'] = '';
+$config['smtp_pass'] = '';
+$config['product_name'] = 'Mailbox example.com';
+$config['username_domain'] = 'example.com';
+$config['enable_installer'] = false;
+$config['session_lifetime'] = 60;
+$config['login_autocomplete'] = 0;
+$config['ip_check'] = false;
+$config['skin'] = 'elastic';
+$config['language'] = 'en_US';
+$config['date_format'] = 'Y-m-d';
+$config['time_format'] = 'H:i';
+$config['timezone'] = 'UTC';
+$config['mail_pagesize'] = 100;
+$config['prefer_html'] = true;
+$config['htmleditor'] = 0;

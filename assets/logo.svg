@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="catchall-mailserver logo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#g)"/>
+  <rect x="26" y="38" width="76" height="52" rx="8" fill="#ffffff"/>
+  <path d="M28 44l36 27 36-27" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="88" r="17" fill="#0f172a"/>
+  <text x="94" y="95" text-anchor="middle" font-family="monospace" font-size="19" font-weight="700" fill="#22d3ee">&lt;/&gt;</text>
+</svg>

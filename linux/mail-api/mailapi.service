@@ -1,0 +1,14 @@
+[Unit]
+Description=Local mail API (localhost only, token authenticated)
+After=network.target dovecot.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/lib/mailapi/mailapi.py
+Restart=on-failure
+# Defaults inside mailapi.py; override if your paths differ:
+# Environment=MAILAPI_MAILDIR=/var/mail/vhosts/example.com/mailbox/Maildir
+# Environment=MAILAPI_TOKEN_FILE=/root/mailapi-token.txt
+
+[Install]
+WantedBy=multi-user.target
